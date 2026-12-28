@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flavorgood.github.io/cotw-field-companion/sitemap.xml

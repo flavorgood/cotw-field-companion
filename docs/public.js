@@ -1,10 +1,10 @@
-import {getCatalog,esc,safePreference,savePreference} from './data-client.js?v=267cb98126cd5bca';
-import {ReferencePanel} from './reference.js?v=267cb98126cd5bca';
-import {FieldLibrary} from './field-library.js?v=267cb98126cd5bca';
-import {ShareStudio} from './studio.js?v=267cb98126cd5bca';
-import {CareerScreen} from './career.js?v=267cb98126cd5bca';
-import {MapAtlas} from './map-atlas.js?v=267cb98126cd5bca';
-import {FeedbackPanel} from './feedback.js?v=267cb98126cd5bca';
+import {getCatalog,esc,safePreference,savePreference} from './data-client.js?v=5a4c98d3e61f60d8';
+import {ReferencePanel} from './reference.js?v=5a4c98d3e61f60d8';
+import {FieldLibrary} from './field-library.js?v=5a4c98d3e61f60d8';
+import {ShareStudio} from './studio.js?v=5a4c98d3e61f60d8';
+import {CareerScreen} from './career.js?v=5a4c98d3e61f60d8';
+import {MapAtlas} from './map-atlas.js?v=5a4c98d3e61f60d8';
+import {FeedbackPanel} from './feedback.js?v=5a4c98d3e61f60d8';
 const root=document.querySelector('#content'),picker=document.querySelector('#reserve');
 const careerScreen=new CareerScreen(root);
 const views=['home','maps','reserves','reference','rares','gear','studio','career','faq','feedback'];

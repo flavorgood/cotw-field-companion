@@ -2,22 +2,22 @@
   "schema": "field.public_build.v1",
   "version": "0.4.1",
   "mode": "public_no_player_data",
-  "buildTag": "5a4c98d3e61f60d8",
+  "buildTag": "6f58ed872708c45a",
   "files": [
     {
       "path": "index.html",
-      "bytes": 22124,
-      "sha256": "2f43cb14004dd923261f838408845dc768b45d18f5af4b8c14dcc929a2e57d2f"
+      "bytes": 14333,
+      "sha256": "8fa45d605a681a26454468543f9e6fd2da52ff336fb0c93b21da77a909df1dfc"
     },
     {
       "path": "public.js",
       "bytes": 6138,
-      "sha256": "25d30be2a2e628580b7052637444c6c6df679f283108226e415eb77612e2dc38"
+      "sha256": "35e8c52052791f81b20b10cae5742d5b022c467f23e279c1a64dc69ea9bac280"
     },
     {
       "path": "feedback.js",
       "bytes": 3371,
-      "sha256": "eaeca0230156b6f694b36c98a90386cde7f94569753b05dbbeb59a874e41fd34"
+      "sha256": "c70f69bd0da7bc70c3dbd1e9e98c5d5e1d027452ef4706be520bedb6d30f5d21"
     },
     {
       "path": "species-style.js",
@@ -32,7 +32,7 @@
     {
       "path": "reference.js",
       "bytes": 11683,
-      "sha256": "f9f85e2a5d0e0c2d8b9407504352cd55614e0db51c661bdd5e424e08e0ade31f"
+      "sha256": "62ce5b886d7519c6e6e6e7876a8cf5c325e558527eb8cb4d8ad839cba079efba"
     },
     {
       "path": "reference-core.js",
@@ -42,17 +42,17 @@
     {
       "path": "field-library.js",
       "bytes": 21227,
-      "sha256": "07883112b97c5e4846f1a8f3b1b042c02188f1526172351c5e6570211d240ce4"
+      "sha256": "df356a1109e5f838895927a3b98366f24dc5e1c1b49864d76cb20a7187e29030"
     },
     {
       "path": "career.js",
       "bytes": 14777,
-      "sha256": "091c41ca1d69e1adaec483eb3ed29d81dc24aa8f41a3ff8acc6a7aa857993c29"
+      "sha256": "23b042813b294ca88a6b1c94f81d3d88148ea5e3cb94843ed3a481b8537332b0"
     },
     {
       "path": "studio.js",
       "bytes": 32621,
-      "sha256": "dd9f2ea7f8c11de4a2a1472672495a1fa44276d0f10c6cca703166ad2a36826a"
+      "sha256": "6aa543c478ac521044a05e9fc84addcb499a77b5e410494b59d3aeea0a4db95d"
     },
     {
       "path": "screenshot-decode.js",
@@ -87,7 +87,7 @@
     {
       "path": "map.js",
       "bytes": 29917,
-      "sha256": "f24d894e5de795b4283a680aa1989484b68d4f1cd3b23fe754d1173a441a8a60"
+      "sha256": "c6f5644bccd810075a706ca32c736a5f14325e822dd7e924b4431b4131dd3e5a"
     },
     {
       "path": "route-stops.js",
@@ -102,12 +102,12 @@
     {
       "path": "terrain-layer.js",
       "bytes": 4082,
-      "sha256": "6e8719a84bf12f9c0d929cb87803aa11df6981bc671ad19f27e821192e01a980"
+      "sha256": "295ff35a3069e7ca9b88cd52b3e720dea813a4ed3476f3c331735bdafe28edfd"
     },
     {
       "path": "map-atlas.js",
       "bytes": 10010,
-      "sha256": "b8dbea92c8a7df3a63f4e3c323f77a69d0badd89ceec221a3127e643873b1e01"
+      "sha256": "9dec6d22068399610cab3106b7e4fe4c08b0f2e8d956b692986188495aca7914"
     },
     {
       "path": "maps.css",
@@ -136,8 +136,8 @@
     },
     {
       "path": "sitemap.xml",
-      "bytes": 1594,
-      "sha256": "7cea83c7281a6fa42df92f36abd6a45dc59125794a8fe35d638f1a8b20a2b16f"
+      "bytes": 269,
+      "sha256": "d766e13ab7f80f3463d6ec87bc157fd3105824845cceb1dcb1ad335d552f10b3"
     },
     {
       "path": ".nojekyll",

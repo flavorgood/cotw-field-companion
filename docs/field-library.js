@@ -1,5 +1,5 @@
-import {getCatalog,esc,pretty,publicMode} from './data-client.js?v=5a4c98d3e61f60d8';
-import {speciesName,isGreatOneSpecies} from './species-style.js?v=5a4c98d3e61f60d8';
+import {getCatalog,esc,pretty,publicMode} from './data-client.js?v=6f58ed872708c45a';
+import {speciesName,isGreatOneSpecies} from './species-style.js?v=6f58ed872708c45a';
 export const REPO='https://github.com/infotradescout/cotw-field-companion';
 const n=v=>v===null||v===undefined?'—':typeof v==='number'?v.toLocaleString(undefined,{maximumFractionDigits:2}):String(v);
 const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;

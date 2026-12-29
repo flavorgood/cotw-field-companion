@@ -100,22 +100,14 @@ function jsonLd(facts){
  }).replace(/</g,'\\u003c');
 }
 function robotsTxt(){
+ // GitHub Pages project sites cannot publish host-root /robots.txt from this repository.
+ // This file is served at /cotw-field-companion/robots.txt. Crawler discovery also uses
+ // the HTML sitemap link and the project sitemap URL.
  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`;
 }
 function sitemapXml(facts){
- const pages=[
-  ['', '1.0'],
-  ['#maps','0.8'],
-  ['#reserves','0.8'],
-  ['#reference','0.8'],
-  ['#rares','0.7'],
-  ['#gear','0.7'],
-  ['#studio','0.6'],
-  ['#career','0.6'],
-  ['#faq','0.5']
- ];
  const lastmod=facts.lastmod?`<lastmod>${xml(facts.lastmod)}</lastmod>`:'';
- return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(([hash,priority])=>`  <url><loc>${xml(SITE+hash)}</loc>${lastmod}<changefreq>weekly</changefreq><priority>${priority}</priority></url>`).join('\n')}\n</urlset>\n`;
+ return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${xml(SITE)}</loc>${lastmod}<changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n`;
 }
 function applyPublicHtml(html,facts){
  const description=metaDescription(facts);
@@ -123,8 +115,7 @@ function applyPublicHtml(html,facts){
  const replacements={
   '__COTW_META_DESCRIPTION__':esc(description),
   '__COTW_JSONLD__':jsonLd(facts),
-  '__COTW_CRAWLABLE__':crawlable,
-  '__COTW_NOSCRIPT__':`<p>GrindZone needs JavaScript for interactive maps and tools. This public library summary remains available without JavaScript.</p>${crawlable}`
+  '__COTW_CRAWLABLE__':crawlable
  };
  for(const [token,value] of Object.entries(replacements)){
   if(!html.includes(token))throw Error('Public HTML is missing '+token);

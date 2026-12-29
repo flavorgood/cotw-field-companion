@@ -1,5 +1,5 @@
-import {esc,pretty} from './data-client.js?v=5a4c98d3e61f60d8';
-import {speciesName} from './species-style.js?v=5a4c98d3e61f60d8';
+import {esc,pretty} from './data-client.js?v=6f58ed872708c45a';
+import {speciesName} from './species-style.js?v=6f58ed872708c45a';
 
 const num=n=>Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:1}):'Not available';
 const date=v=>v?new Date(v).toLocaleString():'Not recorded';

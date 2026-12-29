@@ -1,4 +1,4 @@
-import {esc} from './data-client.js?v=5a4c98d3e61f60d8';
+import {esc} from './data-client.js?v=6f58ed872708c45a';
 
 const REPO='https://github.com/infotradescout/cotw-field-companion';
 

@@ -36,6 +36,7 @@ test('public build emits crawlable GrindZone metadata, robots.txt, sitemap.xml a
   const ammo=gear.items.filter(item=>item.kind==='ammo').length;
 
   assert.match(html,/<link rel="canonical" href="https:\/\/flavorgood\.github\.io\/cotw-field-companion\/">/);
+  assert.match(html,/<link rel="sitemap" type="application\/xml" title="Sitemap" href="https:\/\/flavorgood\.github\.io\/cotw-field-companion\/sitemap\.xml">/);
   assert.match(html,/<title>GrindZone — theHunter: Call of the Wild field companion<\/title>/);
   assert.match(html,/<meta name="description" content="[^"]*19 reserve maps[^"]*127 animal references[^"]*">/);
   assert.match(html,/<meta property="og:title" content="GrindZone — theHunter: Call of the Wild field companion">/);
@@ -64,16 +65,19 @@ test('public build emits crawlable GrindZone metadata, robots.txt, sitemap.xml a
   assert.match(html,new RegExp(`${poi} named reference locations`));
   assert.match(html,new RegExp(`${furs} species and sex fur-template entries`));
   assert.match(html,new RegExp(`${weapons} weapon variants and ${ammo} ammunition rows`));
-  assert.match(html,/<noscript>[\s\S]*Hirschfelden Hunting Reserve[\s\S]*Whitetail Deer[\s\S]*<\/noscript>/);
-  assert.match(html,/<main id="content"[^>]*>[\s\S]*<h1>GrindZone field companion<\/h1>/);
+  assert.match(html,/<main id="content"[^>]*>[\s\S]*<h1>GrindZone field companion<\/h1>[\s\S]*Hirschfelden Hunting Reserve[\s\S]*Whitetail Deer[\s\S]*<\/main>/);
+  assert.match(html,/<noscript>GrindZone needs JavaScript for interactive maps and tools\. The public library summary above remains available without JavaScript\.<\/noscript>/);
+  assert.equal((html.match(/<h1>GrindZone field companion<\/h1>/g)||[]).length,1);
+  assert.equal((html.match(/Hirschfelden Hunting Reserve/g)||[]).length,1);
   assert.match(html,/<script type="module" src="\.\/public\.js\?v=[a-f0-9]{16}"><\/script>/);
 
   assert.equal(robots,'User-agent: *\nAllow: /\n\nSitemap: https://flavorgood.github.io/cotw-field-companion/sitemap.xml\n');
   assert.match(sitemap,/^<\?xml version="1.0" encoding="UTF-8"\?>/);
   assert.match(sitemap,/<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
   assert.match(sitemap,/<loc>https:\/\/flavorgood\.github\.io\/cotw-field-companion\/<\/loc>/);
-  assert.match(sitemap,/<loc>https:\/\/flavorgood\.github\.io\/cotw-field-companion\/#reference<\/loc>/);
-  assert.equal((sitemap.match(/<url>/g)||[]).length,9);
+  assert.equal(sitemap.includes('#'),false);
+  assert.equal((sitemap.match(/<url>/g)||[]).length,1);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,1);
   assert.equal(existsSync(path.join(checkout,'docs/build.json')),true);
   const manifest=JSON.parse(readFileSync(path.join(checkout,'docs/build.json'),'utf8'));
   for(const name of ['index.html','robots.txt','sitemap.xml'])assert.ok(manifest.files.some(file=>file.path===name),name+' is in the public build manifest');

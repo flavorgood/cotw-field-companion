@@ -1,6 +1,6 @@
-import {getCatalog} from './data-client.js?v=267cb98126cd5bca';
-import {speciesName,isGreatOneSpecies} from './species-style.js?v=267cb98126cd5bca';
-import {MEDALS,LEVEL_NAMES,weightRange,score,evaluateScore,filterSpecies,resolveSpecies} from './reference-core.js?v=267cb98126cd5bca';
+import {getCatalog} from './data-client.js?v=6f58ed872708c45a';
+import {speciesName,isGreatOneSpecies} from './species-style.js?v=6f58ed872708c45a';
+import {MEDALS,LEVEL_NAMES,weightRange,score,evaluateScore,filterSpecies,resolveSpecies} from './reference-core.js?v=6f58ed872708c45a';
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const title=s=>String(s).replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
 const option=(v,label,chosen)=>`<option value="${escape(v)}" ${String(v)===String(chosen)?'selected':''}>${escape(label)}</option>`;

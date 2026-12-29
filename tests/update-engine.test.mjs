@@ -49,7 +49,7 @@ test('install directory overlap with journal is rejected',t=>{const {home}=fixtu
 test('symlink staging and recovery paths are rejected',t=>{const {home,data,root}=fixture(t);fs.symlinkSync(data,path.join(home,'releases'),'junction');assert.throws(()=>seed(home),/links|junctions/);});
 test('exclusive install lock rejects concurrent processes and recovers automatically after crash',async t=>{
  const {home}=fixture(t),engine=fileURLToPath(new URL('../updates/engine.mjs',import.meta.url));
- const child=spawn(process.execPath,['--input-type=module','-e',`import {acquireLock} from ${JSON.stringify(pathToFileURL(engine).href)};acquireLock(${JSON.stringify(home)});console.log('locked');setInterval(()=>{},1000);`],{stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,['--input-type=module','-e',`import {acquireLock} from ${JSON.stringify(pathToFileURL(engine).href)};globalThis.__grindzoneLock=acquireLock(${JSON.stringify(home)});console.log('locked');setInterval(()=>{},1000);`],{stdio:['ignore','pipe','pipe']});
  t.after(()=>child.kill());await new Promise((resolve,reject)=>{child.stdout.once('data',resolve);child.once('error',reject);});assert.throws(()=>E.acquireLock(home),/already running/);child.kill('SIGKILL');await new Promise(resolve=>child.once('exit',resolve));const release=E.acquireLock(home);release();release();
 });
 test('bounded transport refuses redirects, oversized replies, and insecure endpoints',async()=>{await assert.rejects(E.download('http://x',{maxBytes:1}),/HTTPS/);await assert.rejects(E.download('https://x',{maxBytes:1,fetcher:async()=>new Response('too much')}),/limit/);});

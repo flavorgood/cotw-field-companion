@@ -1,7 +1,7 @@
-import {esc,safePreference,savePreference} from './data-client.js?v=267cb98126cd5bca';
-import {speciesName,isGreatOneSpecies,GREAT_ONE_COLOR} from './species-style.js?v=267cb98126cd5bca';
-import {mountCaptureSource} from './capture-source.js?v=267cb98126cd5bca';
-import {decodeScreenshotBitmap} from './screenshot-decode.js?v=267cb98126cd5bca';
+import {esc,safePreference,savePreference} from './data-client.js?v=6f58ed872708c45a';
+import {speciesName,isGreatOneSpecies,GREAT_ONE_COLOR} from './species-style.js?v=6f58ed872708c45a';
+import {mountCaptureSource} from './capture-source.js?v=6f58ed872708c45a';
+import {decodeScreenshotBitmap} from './screenshot-decode.js?v=6f58ed872708c45a';
 
 const SIZES = {
   square: [1080, 1080],

@@ -1,7 +1,7 @@
-import {isGreatOneSpecies} from './species-style.js?v=267cb98126cd5bca';
-import {homeBox,validBox,validBounds,insideBounds,scaleBar,zoneMarkerPlan} from './map-geometry.js?v=267cb98126cd5bca';
-import {TerrainLayer} from './terrain-layer.js?v=267cb98126cd5bca';
-import {routePlan,formatZoneHours} from './route-stops.js?v=267cb98126cd5bca';
+import {isGreatOneSpecies} from './species-style.js?v=6f58ed872708c45a';
+import {homeBox,validBox,validBounds,insideBounds,scaleBar,zoneMarkerPlan} from './map-geometry.js?v=6f58ed872708c45a';
+import {TerrainLayer} from './terrain-layer.js?v=6f58ed872708c45a';
+import {routePlan,formatZoneHours} from './route-stops.js?v=6f58ed872708c45a';
 const NS='http://www.w3.org/2000/svg';
 export const needColors={drinking:'#83bfc9',feeding:'#d9ba76',resting:'#c7afd8'};
 export const poiKinds={outpost:'Outpost',lookout_point:'Lookout',landmark:'Landmark',hunting_blind:'Hunting structure',machan:'Raised platform',lore:'Point of interest',shooting_range:'Shooting range'};

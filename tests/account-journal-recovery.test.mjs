@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import {mkdtempSync,rmSync,statSync,symlinkSync} from 'node:fs';
+import {mkdtempSync,statSync,symlinkSync} from 'node:fs';
+import {rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {randomBytes,randomUUID} from 'node:crypto';
@@ -20,7 +21,7 @@ function fixture(t){
  const directory=mkdtempSync(path.join(os.tmpdir(),'grindzone-recovery-')),filename=path.join(directory,'recovery.sqlite'),key=randomBytes(32);
  const store=new AccountJournalStore({filename,key}),sessions=new Map([['alice-one',account('alice','one')],['alice-two',account('alice','two')],['bob-one',account('bob','one')]]);
  const recovery=createAccountJournalRecovery({store,issuer,publicOrigin:origin+'/grindzone',authenticateAccount:async request=>sessions.get(String(request.headers.cookie).replace(/^fixture=/,'')),now:()=>now});
- t.after(async()=>{await store.close();rmSync(directory,{recursive:true,force:true});key.fill(0);});
+ t.after(async()=>{await store.close();await rm(directory,{recursive:true,force:true,maxRetries:10,retryDelay:50});key.fill(0);});
  return {directory,filename,key,store,sessions,recovery};
 }
 async function journal(){
@@ -57,9 +58,11 @@ test('lost acknowledgement retry is durable, while reused identity with changed 
  const {recovery,store,filename,key}=fixture(t),data=await input();await recovery.publish(writeReq(),data);
  assert.equal((await recovery.publish(writeReq(),data)).replay,true);
  const altered=structuredClone(data);altered.journal.platform='pc';await assert.rejects(()=>recovery.publish(writeReq(),altered),error=>error.status===409);
- const reopened=new AccountJournalStore({filename,key});t.after(()=>reopened.close());
- const result=await reopened.publish(store.identity('owner',issuer,'alice'),data,{authorize:pass,now:new Date(now).toISOString()});assert.equal(result.replay,true);
- assert.equal((await reopened.read(store.identity('owner',issuer,'alice'),{authorize:pass})).version,1);
+ const reopened=new AccountJournalStore({filename,key});
+ try{
+  const result=await reopened.publish(store.identity('owner',issuer,'alice'),data,{authorize:pass,now:new Date(now).toISOString()});assert.equal(result.replay,true);
+  assert.equal((await reopened.read(store.identity('owner',issuer,'alice'),{authorize:pass})).version,1);
+ }finally{await reopened.close();}
 });
 test('an old accepted request cannot rewind a subsequently replaced account backup',async t=>{
  const {recovery}=fixture(t),old=await input();await recovery.publish(writeReq(),old);
@@ -93,7 +96,11 @@ test('storage refuses an unrelated database, wrong private key and symbolic targ
  const {filename,key,directory}=fixture(t),other=path.join(directory,'unrelated.sqlite'),db=new DatabaseSync(other);db.exec('CREATE TABLE customer_data(value TEXT)');db.close();
  assert.throws(()=>new AccountJournalStore({filename:other,key}),/unrelated/);
  assert.throws(()=>new AccountJournalStore({filename,key:randomBytes(32)}),/key mismatch/);
- const linked=path.join(directory,'link.sqlite');symlinkSync(filename,linked);assert.throws(()=>new AccountJournalStore({filename:linked,key}),/symbolic/);
+ const linked=path.join(directory,'link.sqlite');
+ let linkedCreated=false;
+ try{symlinkSync(filename,linked,'file');linkedCreated=true;}
+ catch(error){if(!(process.platform==='win32'&&['EPERM','EACCES','ENOSYS'].includes(error.code)))throw error;}
+ if(linkedCreated)assert.throws(()=>new AccountJournalStore({filename:linked,key}),/symbolic/);
  if(process.platform!=='win32')assert.equal(statSync(filename).mode&0o777,0o600);
 });
 test('raw saves, forged telemetry, malformed schema and unsupported request fields cannot replace backup',async t=>{
